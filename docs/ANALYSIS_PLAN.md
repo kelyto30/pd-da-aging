@@ -69,6 +69,33 @@ Fixed after step 5a counted dopamine-neuron candidates per donor (no scores or s
 - **Exploratory (from step 4).** Pseudobulk direction of NRG1, SERPINE2, TIMP2, PAPPA, CTSB, IGFBP4, BMP6 and KITLG per donor.
 - **Not replicated here.** H2 and H3: disease donors have too few dopamine neurons (median 4 to 8 per sample).
 
+## Aim 1 analysis plan: bulk substantia nigra meta-analysis (fixed 2026-12-08, before any bulk expression data were analysed)
+Runs in Google Colab (Python runtime with R through rpy2), not on the Mac (decided 2026-12-08 for reliability and the same routine as Aim 2).
+
+**Cohorts.**
+- Pooled discovery (dissected substantia nigra tissue, PD vs control): GSE7621, GSE49036, GSE20292, GSE20163, GSE20164, GSE8397 (substantia nigra samples only; medial and lateral averaged per donor), GSE20333, GSE43490 (substantia nigra samples only). GSE42966 joins if its groups include clinical PD; otherwise it is used for staging only.
+- Analysed separately: GSE20141 (laser-captured SNpc neurons, not tissue).
+- Held out until the signature is fixed: GSE114517 (RNA-seq).
+- Group definitions per cohort are fixed from the metadata audit (step 1) and added to the change log before any expression analysis. Rule: PD = clinically diagnosed PD, or Braak stage 5-6 where only Braak is given; incidental Lewy body or Braak 1-4 samples go to the staging analysis, not the PD-vs-control comparison.
+- Duplicates: the 2010 cohorts from one group (GSE20141, GSE20163, GSE20164, GSE20292, GSE20333) are checked for shared donors (matching titles or expression correlation above 0.995 on a shared platform); a duplicated donor is kept once.
+
+**Processing.** Affymetrix arrays from raw CEL files with RMA; Agilent arrays from the deposited values (log2 if needed, quantile normalised). Probes mapped to gene symbols with the GEO platform table; for each gene the probe with the highest mean expression is kept.
+
+**Dopamine-neuron content.** Per sample, the mean within-cohort z-score of TH, SLC6A3, SLC18A2, DDC, KCNJ6, NR4A2, RET and ALDH1A1.
+
+**Models (per cohort, limma).** Model A: PD vs control, plus sex and age where recorded for every sample. Model B (primary for "beyond neuron loss"): Model A plus the dopamine-neuron score.
+
+**Meta-analysis.** Random-effects (REML, metafor) on per-cohort log fold changes, SE = logFC / t; genes measured in at least 4 cohorts; Benjamini-Hochberg FDR; I-squared reported.
+
+**Hypotheses.**
+- **H4 (primary for Aim 1).** Is the SenMayo score (mean within-cohort z-score of SenMayo genes; the same gene list as Aim 2) different between PD and control substantia nigra after adjusting for dopamine-neuron content (Model B)? Two-sided; per-cohort standardised difference, random-effects meta-analysis.
+- **H5 (secondary, descriptive).** PD-vs-control meta effects (Models A and B) for the genes replicated in Aim 2: SERPINE2, TIMP2, IGFBP4, CTSB, BMP6. Benjamini-Hochberg across these 5.
+- Secondary readouts: CellAge, brain-aging set (LU_AGING_BRAIN_UP), CDKN1A, CDKN2A.
+- **Staging.** In GSE49036 (and GSE42966 if suitable): trend across Braak groups for the SenMayo score and the 5 genes (linear model, Braak group as ordered score).
+- **Validation.** In GSE114517: direction concordance of genes at FDR < 0.05 in Model B, and the H4 test.
+
+**Sensitivity.** Leave-one-cohort-out; fixed-effect meta-analysis; GSE8397 medial and lateral analysed separately; excluding cohorts with fewer than 10 samples; DA-neuron score without ALDH1A1 (also a subtype marker).
+
 ## Negative-result policy
 A null H1 is reported as a finding. Gene sets, thresholds and tests are not changed after seeing results unless the change is logged below with a reason.
 
@@ -86,3 +113,4 @@ A null H1 is reported as a finding. Gene sets, thresholds and tests are not chan
 | 2026-11-27 | Third replication candidate: Siletti et al. 2023 human brain atlas (CELLxGENE; 3 healthy donors; deep 10x v3; substantia nigra dissections). Feasibility step 5c counts dopamine neurons per donor before any labelling or scoring. If feasible, the GSE184950 replication protocol applies unchanged (including the same labelling checkpoint), except the mitochondrial cut-off is set from that dataset's distribution before scoring. | Chosen from a search of public datasets because its authors report SOX6 and CALB1 dopamine-neuron classes matched to Kamath's subtypes, suggesting subtypes are resolvable. Limits: 3 donors, younger than the GSE178265 controls, no Parkinson's cases (H1 only). |
 | 2026-11-27 | Siletti atlas replication (step 5d) settings, fixed after step 5c counts and before any labelling or scoring: both substantia nigra dissections (SN; SN with red nucleus and nearby nuclei) pooled per donor; the atlas authors' quality control kept with no extra mitochondrial filter; Harmony batch = donor x dissection; otherwise the GSE184950 protocol unchanged (labelling checkpoint, inclusion rule, direction criterion, sensitivity analyses). | Step 5c found 3 healthy male donors (29, 42 and 50 years) with 159 to 310 dopamine-neuron candidates each and deep sequencing (median 1,300 to 3,200 genes per nucleus). The SN-RN dissection may include ventral tegmental area neurons in the CALB1 group; this is reported as a limitation. |
 | 2026-11-27 | Siletti labelling checkpoint passed; scoring approved. Added one sensitivity analysis: neurons in the atlas authors' dopamine-neuron subclusters (1869–1876) only. | 765 neurons, 15 sub-clusters, all 10 Kamath subtypes. Among neurons both methods call vulnerable or resilient, agreement is 96% (kappa 0.90); overall agreement 65% (kappa 0.41) because of the 'other SOX6' group, which is not part of H1. Our SOX6_AGTR1 maps onto the authors' subclusters 1875 and 1876 and each CALB1 subtype onto one of 1869–1874; some 'other SOX6' and CALB1_GEM neurons come from non-dopamine author clusters, hence the added check. Decided before any scores were computed. |
+| 2026-12-08 | Aim 1 analysis plan added (section above), before any bulk expression data were analysed. Aim 1 runs in Colab, not on the Mac. | Pre-specification, as for Aim 2. H4 and H5 follow from the Aim 2 results (no stronger senescence program in vulnerable neurons; SERPINE2, TIMP2, IGFBP4, CTSB, BMP6 replicated). |
