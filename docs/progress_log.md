@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 3:30 PM (Aim 2 done; Aim 1 step 1 audit done, step 2 processing notebook ready)
+Last updated: 8 December 2026, 5:45 PM (Aim 2 done; Aim 1 steps 1-2 done (audit, processing/QC); next: step 3 limma + meta-analysis)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -82,6 +82,12 @@ Purely computational, public data only. Standalone project (no links to other wo
    - GSE42966 GPL4133 15 (clinical PD, Braak 3-4; age, sex) -> joins pooled set. GSE43490 GPL6480 41 (DMNV, SN, LC; Braak 4-5 PD; age, sex) -> SN only. GSE114517 RNA-seq 75 (SN, amygdala, MTG; PD with dementia vs non-demented).
    - Group definitions, covariate rules, duplicate rule and probe rules logged in ANALYSIS_PLAN (8 Dec) before processing.
    - Fix: newer GEOquery -> pData() fails on SummarizedExperiment; notebook helpers added.
+13. Aim 1 step 2, processing and QC (8 Dec; notebook aim1_step2_process; Colab R):
+   - RMA from CEL files for 7 Affymetrix cohorts + GSE20141; Agilent from deposited values (GSE42966 already log2; GSE43490). Genes: GPL570 21,605; GPL96 12,532; GPL201 8,079; GSE42966 19,665; GSE43490 9,482 (deposited matrix only 22,627 probes; 4/8 DA genes).
+   - GSE8397: 39 SN arrays = 23 donors (23 medial, 16 lateral); 'disease-control case MS155' excluded from PD vs control; 7 controls, 15 PD. GSE49036: PD = Braak 3-6 per GEO labels (15), iLBD = Braak 1-2 (5), controls 8.
+   - Duplicates: none (max cross-cohort r 0.97). Sex: 1 mismatch (GSE42966 GSM1054072, reported M, expression F; kept). Sex inferred for GSE49036, GSE20163, GSE20141.
+   - Pooled: 73 controls, 94 PD in 9 cohorts. DA-neuron score lower in PD in all 9 (PD minus control -0.89 to -1.61 z; GSE43490 -0.34). GSE20141 (separate): -0.14, and low array-to-array correlation (median r 0.68).
+   - Added sensitivity: meta-analysis without GSE43490.
 
 ## Files in Google Drive (My Drive)
 | File | Contents |
@@ -108,7 +114,7 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1. User runs aim1_step2_process (Colab): RMA for Affymetrix cohorts, Agilent processing, duplicate check, sex check, DA-neuron score sanity check; sends outputs of Cells 4, 7, 8 and the zip.
+1. User attaches aim1_step2_results.zip (Cell 9); figure goes into Companion and GitHub results/aim1_step2.
 2. Aim 1 step 3: per-cohort limma Models A and B, random-effects meta-analysis, H4, H5, staging (GSE49036), sensitivity analyses. Then GSE114517 validation.
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
