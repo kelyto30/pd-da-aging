@@ -1,12 +1,12 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 27 November 2026, 2:30 AM (Aim 2 steps 1-5 done; next: advisor update, literature check, then Aim 1)
+Last updated: 8 December 2026, 3:30 PM (Aim 2 done; Aim 1 step 1 audit done, step 2 processing notebook ready)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
 - Research proposal (formal, for committee): https://claude.ai/artifact/F4cRzWdRXKBC6HDHVodQUK
 - My Research Companion (plain-language step-by-step record for presenting): https://claude.ai/artifact/3ZJSg4PzaaSFGayXUv8Qk7
-- GitHub (private): https://github.com/kelyto30/pd-da-aging
+- GitHub (public, by the user's choice): https://github.com/kelyto30/pd-da-aging
 
 **Standing request from the user:** after each analysis step, update (1) the Research Companion (new section in the what/why/how/results/meaning pattern, plus its update log and committee Q&A where relevant), (2) the thesis pipeline Progress log, (3) this file, and (4) the GitHub repo.
 
@@ -19,7 +19,8 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Computer: MacBook Pro Early 2015, Intel, 8 GB RAM, macOS Monterey 12.7.6, ~100 GB free disk.
 - Single-cell steps run in Google Colab (free; CPU runtime, no High-RAM option on this account; Colab now runs Python 3.13). Outputs go to Google Drive > My Drive.
 - Notebooks live in Google Drive > Colab Notebooks (outputs, tables and plots saved inside them). Copies are attached to this project.
-- The Mac will run Aim 1 (bulk datasets) and Aim 3 in R (Intel R 4.6; RStudio 2024.09.1+394 is the last version certified for Monterey).
+- Aim 1 runs in Google Colab too (decided 8 Dec): Python runtime with R through rpy2 (`%%R` cells); R packages installed each session from Posit Package Manager / Bioconductor. Outputs go to My Drive > pd-da-aging_aim1. The Mac (Intel R 4.6) is a fallback only.
+- Newer GEOquery returns SummarizedExperiment objects, not ExpressionSet: use colData()/assay() (helpers geo_pdata, geo_exprs in the notebooks).
 
 ## Done
 1. Topic, design and novelty check. Ferraro et al. 2022 (Cells) already did the bulk SN meta-analysis with cell-composition correction, so novelty lives in Aim 2 (subtype aging test) and Aim 3 (causal layer).
@@ -74,6 +75,14 @@ Purely computational, public data only. Standalone project (no links to other wo
    - BMP-family (BMP2/7/GDF5) support DA neuron survival (O'Keeffe et al. 2017, Neuronal Signal); BMP6 not covered. IGFBP4: no DA/PD-specific evidence found.
    - Framing to use: no stronger senescence program in vulnerable neurons; lower senescence-gene score driven by resistant-neuron identity genes (SERPINE2, TIMP2) and lower CTSB. Avoid: "protected/younger", "new discovery" for SERPINE2/TIMP2, causal claims for CTSB.
 
+11. Aim 1 plan fixed (8 Dec) in ANALYSIS_PLAN before any bulk data were analysed: H4 (SenMayo score PD vs control after adjusting for DA-neuron content, Model B) and H5 (SERPINE2, TIMP2, IGFBP4, CTSB, BMP6).
+12. Aim 1 step 1, metadata audit (8 Dec; notebook aim1_step1_audit): all 11 cohorts readable. Findings:
+   - GSE7621 GPL570 25 (Old Control vs PD; sex, no age). GSE20141 GPL570 18 SNpc (no age/sex). GSE49036 GPL570 28 (Braak CTRL/BR12/BR34/BR56; control/iLBD/PD; RIN; no age/sex).
+   - GSE20292 GPL96 29 (age, sex). GSE20163 GPL96 17 (age partly N/A, no sex). GSE20164 GPL96 11 (age, sex). GSE8397 GPL96+GPL97, 47 arrays each (SFG, medial SN, lateral SN; age, sex). GSE20333 GPL201 12 (groups from titles; age, sex).
+   - GSE42966 GPL4133 15 (clinical PD, Braak 3-4; age, sex) -> joins pooled set. GSE43490 GPL6480 41 (DMNV, SN, LC; Braak 4-5 PD; age, sex) -> SN only. GSE114517 RNA-seq 75 (SN, amygdala, MTG; PD with dementia vs non-demented).
+   - Group definitions, covariate rules, duplicate rule and probe rules logged in ANALYSIS_PLAN (8 Dec) before processing.
+   - Fix: newer GEOquery -> pData() fails on SummarizedExperiment; notebook helpers added.
+
 ## Files in Google Drive (My Drive)
 | File | Contents |
 | --- | --- |
@@ -86,6 +95,7 @@ Purely computational, public data only. Standalone project (no links to other wo
 | pd-da-aging_step5/ | GSE184950 DA candidates per sample (da_candidates/), sample table, counts |
 | pd-da-aging_step5c/ | Siletti atlas DA candidates, Siletti_DA_neurons_step5d.h5ad, replication tables and figures |
 | pd-da-aging_step4/ | tables/ (genes_SenMayo, genes_CellAge_induces, SenMayo_by_category, random_set_comparison); figures/ (4 PNGs); software_versions.txt |
+| pd-da-aging_aim1/ | geo_cache/ (series matrices, platform tables), metadata/ (sample tables per cohort, cohort_summary.csv), processed/ (step 2: per-cohort gene x donor tables, donor tables, probe maps), qc/, figures/, software_versions files |
 | pd-da-aging_step3/ | GSE178265_DA_neurons_step3.h5ad (265 MB; subtype, group, subcluster and all scores in obs); figures/ (4 PNGs); tables/ (16 CSVs incl. H1_result_SenMayo, H1_sensitivity, all_readouts_H1_H2_H3, subcluster_subtype_labels); gene_sets/gene_sets_2026-11-25.json; software_versions.txt |
 
 ## Decisions
@@ -98,14 +108,14 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1. User shares steps 3-5 with the advisor (finding: no stronger senescence program in vulnerable neurons; small opposite-direction gap replicates in Siletti atlas; robust genes SERPINE2, TIMP2, IGFBP4, CTSB lower, BMP6 higher).
-2. Done 27 Nov (see item 10). Aim 3 priority: MR/colocalisation of CTSB expression on PD risk.
-3. Aim 1 on the Mac (R): bulk SN meta-analysis; check these genes in PD tissue.
-4. Aim 3: MR/colocalisation for the replicated genes.
+1. User runs aim1_step2_process (Colab): RMA for Affymetrix cohorts, Agilent processing, duplicate check, sex check, DA-neuron score sanity check; sends outputs of Cells 4, 7, 8 and the zip.
+2. Aim 1 step 3: per-cohort limma Models A and B, random-effects meta-analysis, H4, H5, staging (GSE49036), sensitivity analyses. Then GSE114517 validation.
+3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
+4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 
 ## Remaining after that
 - Aim 2 optional: backup scoring of GSE20141 (laser-captured SNpc); ASAP CRN datasets need an access application.
-- Aim 1 (Mac, R): 11 bulk SN cohorts, per-cohort limma, random-effects meta-analysis, deconvolution with our reference, aging/senescence overlap, Braak staging (GSE49036, GSE42966), held-out RNA-seq validation (GSE114517).
+- Aim 1 (Colab, R): 11 bulk SN cohorts, per-cohort limma, random-effects meta-analysis, deconvolution with our reference, aging/senescence overlap, Braak staging (GSE49036, GSE42966), held-out RNA-seq validation (GSE114517).
 - Aim 3: MR + colocalisation (PD GWAS + eQTLGen/GTEx), blood classifier (GSE99039 train; GSE6613, GSE72267 test), CMap/LINCS drug repurposing.
 - Aim 2 notebooks: Colab now runs Python 3.13; pip warning about pandas 3 vs google-colab is harmless. If 'Failed to fetch' appears, the runtime is not connected: Runtime > Manage sessions (terminate old), then Connect.
 - Admin: advisor/committee approval of this project (share proposal + analysis plan); IRB not-human-subjects check.
