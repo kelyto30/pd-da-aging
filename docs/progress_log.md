@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 5:45 PM (Aim 2 done; Aim 1 steps 1-2 done (audit, processing/QC); next: step 3 limma + meta-analysis)
+Last updated: 8 December 2026, 7:45 PM (Aim 2 done; Aim 1 steps 1-3 done; H4 not supported; next: GSE114517 validation)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -88,6 +88,13 @@ Purely computational, public data only. Standalone project (no links to other wo
    - Duplicates: none (max cross-cohort r 0.97). Sex: 1 mismatch (GSE42966 GSM1054072, reported M, expression F; kept). Sex inferred for GSE49036, GSE20163, GSE20141.
    - Pooled: 73 controls, 94 PD in 9 cohorts. DA-neuron score lower in PD in all 9 (PD minus control -0.89 to -1.61 z; GSE43490 -0.34). GSE20141 (separate): -0.14, and low array-to-array correlation (median r 0.68).
    - Added sensitivity: meta-analysis without GSE43490.
+14. Aim 1 step 3, meta-analysis (8 Dec; notebook aim1_step3_meta; 9 cohorts, 73 controls, 94 PD; table in results/aim1_step3/README.md):
+   - H4 (primary, Model B): SenMayo score -0.314 SD (95% CI -0.666 to 0.039), p 0.081, I2 3%, 3/9 cohorts up -> NOT supported. Model A (no neuron adjustment): +0.415 (0.088 to 0.742), p 0.013, 7/9 up -> the tissue-level rise in PD is explained by dopamine-neuron loss / composition. All 16 sensitivity analyses negative (-0.22 to -0.43).
+   - H5 (BH across 5): Model B none significant (IGFBP4 +0.169, p 0.020, q 0.099; CTSB -0.183, p 0.21). Model A: IGFBP4 +0.197 (q 0.00015) and TIMP2 +0.136 (q 0.044) higher in PD tissue; SERPINE2, BMP6 null.
+   - Secondary: brain-aging score (LU_AGING_BRAIN_UP) higher in PD even in Model B: +0.454 SD (0.128 to 0.780), p 0.0064, q 0.025, I2 0% -> the one readout beyond neuron loss. CellAge +0.72 in A (q 0.0003) but -0.008 in B. CDKN1A/2A null.
+   - Genome-wide: Model A 2,599 FDR<0.05 genes (top DDC, SLC18A2, ALDH1A1 = neuron loss); Model B 333 (e.g. GAD1, RELN up: other neuron types relatively enriched).
+   - Staging GSE49036: SenMayo rises with Braak stage in parallel with DA loss (A p 0.073; B p 0.33). GSE20141 (separate, low quality): SenMayo +0.97 SD in B (p 0.005), opposite to pooled B.
+   - Caveat: PD status and DA score are strongly collinear (DA ~1.3 SD lower in PD), so Model B widens SEs; Model B adjusts for neuron loss but not for gliosis.
 
 ## Files in Google Drive (My Drive)
 | File | Contents |
@@ -114,8 +121,8 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1. User attaches aim1_step2_results.zip (Cell 9); figure goes into Companion and GitHub results/aim1_step2.
-2. Aim 1 step 3: per-cohort limma Models A and B, random-effects meta-analysis, H4, H5, staging (GSE49036), sensitivity analyses. Then GSE114517 validation.
+1. User attaches aim1_step3_results.zip (Cell 8); forest plots go into Companion and GitHub results/aim1_step3.
+1b. Aim 1 step 4 (pre-registered): GSE114517 validation (direction of the 333 Model B genes; H4). Possible exploratory follow-ups (log before running): cell-type deconvolution with the GSE178265 reference as a fuller composition adjustment; drivers and sensitivity of the brain-aging score.
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 
