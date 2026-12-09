@@ -9,3 +9,9 @@ CTSB in 11 brain/neural datasets: OR 0.78-0.89 (all p < 1e-3, q <= 0.001), PP.H4
 SERPINE2 (iPSC astrocytes): MR OR 0.89 (q 0.03-0.04) but PP.H4 0.04-0.05 -> no shared variant; not interpreted. BMP6 null; TIMP2 and IGFBP4 have no cis-eQTL (not testable).
 
 Interpretation: genetically higher CTSB expression is associated with lower PD risk, consistent with prior protein-level MR and with Aim 2 (lower CTSB in vulnerable neurons). The signal is shared across brain regions and neural cell types rather than specific to dopaminergic neurons; colocalisation is suggestive (PP.H4 ~0.75), limited by the sub-genome-wide PD signal at this locus without 23andMe.
+
+**FinnGen R12 replication (G6_PARKINSON, 21.3 M variants), same lead instrument:** OR 0.934 (0.847-1.031), p 0.18 -> same direction, smaller, not significant. Descriptive (not pre-registered) inverse-variance combination with the discovery estimate: OR 0.88 (0.82-0.94), p 1.4e-4; heterogeneity Q 2.6 (p 0.11).
+
+Figure `fig_CTSB_locus.png`: PD GWAS and CTSB eQTL peaks overlap at ~11.83 Mb (GRCh38) in DA neurons and putamen; the strongest GWAS variants are not the strongest eQTL variants, consistent with PP.H4 ~0.75 rather than > 0.8.
+
+LD reference (Cell 4) not used: lead-variant Wald ratio throughout (logged 9 Dec before MR results).
