@@ -30,4 +30,4 @@ The direction test behaves as expected under no effect (about 5% in each directi
 ## Conclusion
 No credible drug-repurposing candidates emerge from the public L1000 data for the vulnerable-neuron or the PD tissue signature. Likely reasons: the signatures come from neurons and brain tissue, while L1000 was measured mostly in cancer cell lines; S1 is largely a cell-identity profile that drugs would not be expected to reverse; L1000 measures 978 genes and infers the rest. Reported as a null exploratory result.
 
-Figure: `fig_drug_screen.png` (in the Drive results folder) shows the pre-registered scores; given the specificity problem it is kept for the record, not as evidence.
+Figure: `fig_drug_screen.png` (here and in the Drive results folder) shows the pre-registered scores; given the specificity problem it is kept for the record, not as evidence.
