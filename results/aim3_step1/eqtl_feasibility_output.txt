@@ -1,0 +1,105 @@
+[1/47] Aygun_2021 Neuron
+   first dataset: variants read per gene = [7677, 9021, 10323, 7228, 10757]
+[2/47] Braineac2 putamen
+[3/47] Braineac2 substantia_nigra
+[4/47] BrainSeq brain
+[5/47] CommonMind DLPFC_naive
+[6/47] GTEx_v10 brain_amygdala
+[7/47] GTEx_v10 brain_anterior_cingulate_cortex
+[8/47] GTEx_v10 brain_caudate
+[9/47] GTEx_v10 brain_cerebellar_hemisphere
+[10/47] GTEx_v10 brain_cerebellum
+[11/47] GTEx_v10 brain_cortex
+[12/47] GTEx_v10 brain_frontal_cortex
+[13/47] GTEx_v10 brain_hippocampus
+[14/47] GTEx_v10 brain_hypothalamus
+[15/47] GTEx_v10 brain_nucleus_accumbens
+[16/47] GTEx_v10 brain_putamen
+[17/47] GTEx_v10 brain_spinal_cord
+[18/47] GTEx_v10 brain_substantia_nigra
+[19/47] GTEx_v10 kidney_cortex
+[20/47] Jerber_2021 Astro_Naive_D52
+[21/47] Jerber_2021 Astro_ROT_D52
+[22/47] Jerber_2021 DA_Naive_D30
+[23/47] Jerber_2021 DA_Naive_D52
+[24/47] Jerber_2021 DA_ROT_D52
+[25/47] Jerber_2021 Epen1_Naive_D30
+[26/47] Jerber_2021 Epen1_Naive_D52
+[27/47] Jerber_2021 Epen1_ROT_D52
+[28/47] Jerber_2021 FPP_Naive_D11
+[29/47] Jerber_2021 FPP_Naive_D30
+[30/47] Jerber_2021 FPP_Naive_D52
+[31/47] Jerber_2021 FPP_ROT_D52
+[32/47] Jerber_2021 NB_Naive_D11
+[33/47] Jerber_2021 P_FPP_Naive_D11
+[34/47] Jerber_2021 P_FPP_Naive_D30
+[35/47] Jerber_2021 P_FPP_Naive_D52
+[36/47] Jerber_2021 P_FPP_ROT_D52
+[37/47] Jerber_2021 Sert_Naive_D30
+[38/47] Jerber_2021 Sert_Naive_D52
+[39/47] Jerber_2021 Sert_ROT_D52
+[40/47] Jerber_2021 U_Neur1_Naive_D30
+[41/47] Jerber_2021 U_Neur1_Naive_D52
+[42/47] Jerber_2021 U_Neur1_ROT_D52
+[43/47] Jerber_2021 U_Neur3_Naive_D52
+[44/47] Jerber_2021 U_Neur3_ROT_D52
+[45/47] ROSMAP brain_naive
+[46/47] Schwartzentruber_2018 sensory_neuron
+[47/47] Walker_2019 Neocortex
+
+Variants with p < 1e-5 for each gene (columns) in each dataset (rows):
+gene                             CTSB  SERPINE2  TIMP2  IGFBP4  BMP6
+sample_group                                                        
+Astro_Naive_D52                     0         2      0       0     0
+Astro_ROT_D52                       0        24      0       0     0
+DA_Naive_D30                        0         0      0       0     0
+DA_Naive_D52                       65         0      0       0     0
+DA_ROT_D52                          0         0      0       0     0
+DLPFC_naive                        66         0      1       0     0
+Epen1_Naive_D30                     0         0      0       0     0
+Epen1_Naive_D52                    47         3      0       0     0
+Epen1_ROT_D52                       0         1      0       0     0
+FPP_Naive_D11                       0         0      0       0     0
+FPP_Naive_D30                      34         0      0       0     0
+FPP_Naive_D52                       0         0      0       0     0
+FPP_ROT_D52                         0         0      0       0     0
+NB_Naive_D11                        0         0      0       0     0
+Neocortex                          58         0      0       0     0
+Neuron                              0         0      0       0     0
+P_FPP_Naive_D11                     1         0      0       0     0
+P_FPP_Naive_D30                     0         0      0       0     0
+P_FPP_Naive_D52                     0         0      0       0     0
+P_FPP_ROT_D52                       0         0      1       0     0
+Sert_Naive_D30                      1         0      0       0     0
+Sert_Naive_D52                    100         0      0       0     0
+Sert_ROT_D52                       45         0      0       0     0
+U_Neur1_Naive_D30                   0         0      0       0     0
+U_Neur1_Naive_D52                   0         0      0       0     0
+U_Neur1_ROT_D52                     0         0      0       0     0
+U_Neur3_Naive_D52                   0         0      0       0     0
+U_Neur3_ROT_D52                     0         0      0       0     0
+brain                               5         0      0       0     6
+brain_amygdala                      0         0      0       0     0
+brain_anterior_cingulate_cortex     0         0      0       0     0
+brain_caudate                      69         2      0       0     0
+brain_cerebellar_hemisphere         0         0      0       0     0
+brain_cerebellum                    1         2      0       0     0
+brain_cortex                        0         0      0       0     0
+brain_frontal_cortex                0         0      0       0     0
+brain_hippocampus                   0         0      0       0     0
+brain_hypothalamus                  0         0      0       0     0
+brain_naive                        46         0      0       0     0
+brain_nucleus_accumbens             1         0      0       0     0
+brain_putamen                      53         0      0       1     0
+brain_spinal_cord                   0         0      0       0     0
+brain_substantia_nigra              0         0      0       0     0
+kidney_cortex                       0         0      0       0     0
+putamen                             0         0      0       0     0
+sensory_neuron                      0         0      0       0     0
+substantia_nigra                    0         0      0       0     0
+
+Dataset-gene pairs read: 214 of 235
+
+Lead variant per gene in substantia nigra and dopamine-neuron datasets:
+gene dataset_id study_label sample_group  n_variants  n_sig         lead_rsid       lead_p  lead_beta
+CTSB  QTD000659 Jerber_2021 DA_Naive_D52        6854     65 chr8_11833406_A_G 2.678030e-07      0.465

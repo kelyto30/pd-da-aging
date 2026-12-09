@@ -29,7 +29,7 @@ PhD thesis project (computational, public data only).
 | A1-3 | `aim1_step3_meta.ipynb` | Aim 1: per-cohort limma (Models A, B), random-effects meta-analysis, H4, H5, sensitivity, Braak staging | Done |
 | A1-4 | `aim1_step4_validation.ipynb` | Aim 1: validation in held-out RNA-seq GSE114517 (signature direction, H4) | Done |
 | A1-5 | `aim1_step5_deconvolution.ipynb` | Aim 1 (exploratory): cell-type deconvolution with the GSE178265 reference; Model C | Done |
-| A3-1 | `aim3_step1_audit.ipynb` | Aim 3: data access audit (gene positions, eQTL Catalogue datasets, PD GWAS, FinnGen, LD reference) | In progress |
+| A3-1 | `aim3_step1_audit.ipynb` | Aim 3: data access audit (gene positions, eQTL Catalogue datasets, PD GWAS, FinnGen, LD reference) | Done |
 | 5d | `step5d_siletti_replication.ipynb` | H1 replication in the Siletti atlas (same protocol and labelling checkpoint as step 5b) | Done 2026-11-27: replicated in direction (3 of 3 donors; mean difference −0.0217, p = 0.053) |
 
 Cells added during the step 2 run (4b, 4c, 7b, 8b) are included in the notebook. Cell 7 in step 2 is kept for the record but is not used for the DA call: because step 1 selected candidates on the same markers, its detection fractions are circular. DA identity was assigned from Cell 7b (mean log-normalised marker expression per cluster).

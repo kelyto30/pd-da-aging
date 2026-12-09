@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 8:45 PM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 part A plan written; next: Aim 3 step 1 data audit)
+Last updated: 8 December 2026, 8:45 PM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 step 1 audit done; next: Aim 3 step 2 coloc + MR)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -132,7 +132,7 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1b. Aim 3 part A plan written 8 Dec (ANALYSIS_PLAN): colocalisation (primary) + cis-eQTL MR for CTSB (H6) and SERPINE2, TIMP2, IGFBP4, BMP6; PD GWAS Nalls 2019 ex-23andMe (GCST009325) + FinnGen replication; eQTL Catalogue (GTEx SN, Braineac2 SN, Jerber 2021 iPSC DA neurons, brain, blood); open sources only (OpenGWAS needs a token since May 2024 - not used). Prior work: CTSB already MR-supported via plasma/CSF/brain pQTLs, so the angle is SN/DA-neuron expression and direction. Next: Aim 3 step 1 (data access audit) notebook.
+1b. Aim 3 part A plan written 8 Dec (ANALYSIS_PLAN): colocalisation (primary) + cis-eQTL MR for CTSB (H6) and SERPINE2, TIMP2, IGFBP4, BMP6; PD GWAS Nalls 2019 ex-23andMe (GCST009325) + FinnGen replication; eQTL Catalogue (GTEx SN, Braineac2 SN, Jerber 2021 iPSC DA neurons, brain, blood); open sources only (OpenGWAS needs a token since May 2024 - not used). Prior work: CTSB already MR-supported via plasma/CSF/brain pQTLs, so the angle is SN/DA-neuron expression and direction. Aim 3 step 1 audit done 8 Dec (after several access fixes: eQTL Catalogue API retired -> own byte-range tabix reader in Python; EBI server drops connections -> resumable curl): GWAS GCST009325 harmonised (17.4M variants, GRCh38); FinnGen R12 available; 1000G EUR + PLINK available. CTSB cis-eQTL in iPSC DA neurons (Jerber DA_Naive_D52, lead chr8:11833406 p 2.7e-7, beta +0.47), DLPFC, caudate, putamen, neocortex; NONE in SN tissue (GTEx, Braineac2). TIMP2, IGFBP4, BMP6 no eQTL; SERPINE2 in iPSC astrocytes. PD lead near CTSB rs7818035 p 1.2e-6 (not genome-wide). Next: Aim 3 step 2 (coloc + MR) notebook.
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 
