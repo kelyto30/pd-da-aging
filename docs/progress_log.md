@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 8:20 PM (Aim 2 done; Aim 1 steps 1-4 done; H4 not supported; signature validated in GSE114517; next: exploratory step 5 deconvolution)
+Last updated: 8 December 2026, 8:45 PM (Aim 2 done; Aim 1 done incl. exploratory step 5; next: Aim 3, CTSB MR first)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -101,6 +101,11 @@ Purely computational, public data only. Standalone project (no links to other wo
    - H4 null again: SenMayo Model B +0.44 SD (SE 0.44, p 0.33; opposite sign to meta -0.31, both null); + RIN +0.33 (p 0.43). Brain-aging Model B +0.27 (p 0.55): same direction as meta but not confirmed. CellAge B +0.59 (p 0.17).
    - H5: SERPINE2 lower in Model A (-0.30, p 0.027); others null; BMP6 not measured. No gene FDR<0.05 alone.
    - Aim 1 conclusion so far: the PD tissue signature is robust; no senescence increase beyond neuron loss; brain-aging signal suggestive only.
+16. Aim 1 step 5, EXPLORATORY deconvolution (8 Dec; notebook aim1_step5_deconvolution; results/aim1_step5/README.md):
+   - Reference: GSE178265 control nuclei (26,334; DA_neuron, GABA_neuron, Oligodendrocyte, Glut_neuron, Microglia, Astrocyte, Endothelial, OPC); 345 marker genes (readouts excluded; reference uses old GENCODE names e.g. RP11-...). NNLS per sample.
+   - Checks pass: DA share vs DA score r 0.79-0.95; DA share -7.7 pp in PD (p 1.6e-10); oligodendrocyte share +5.1 pp (p 0.0004); astrocyte and microglia shares unchanged.
+   - Model C (+ DA, astro, micro shares): SenMayo -0.353 SD (-0.705 to -0.001), p 0.049, 3/9 up; brain-aging +0.247 (p 0.091; attenuated from +0.454); CellAge null; TIMP2 +0.118 (p 0.052); others null. GSE114517 Model C all null.
+   - Aim 1 conclusion: PD substantia nigra shows no extra senescence program once cell make-up is accounted for (if anything slightly lower); the brain-aging signal is partly composition and not robust. Consistent with Aim 2.
 
 ## Files in Google Drive (My Drive)
 | File | Contents |
@@ -127,7 +132,7 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1b. Aim 1 step 5 (EXPLORATORY, user approved 8 Dec): cell-type deconvolution with the GSE178265 reference (GSE178265_celltype_reference.h5ad) as a fuller composition adjustment for H4, brain-aging score and H5; design to be logged in ANALYSIS_PLAN before running. Then Aim 3 (CTSB MR first).
+1b. Aim 3: write its analysis plan (MR + colocalisation, CTSB first; then the other replicated genes) before any data are pulled.
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 
