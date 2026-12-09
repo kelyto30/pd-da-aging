@@ -32,3 +32,5 @@ H4 sensitivity (Model B): all 16 analyses negative (−0.22 to −0.43); p 0.03 
 Staging (GSE49036, per Braak step): SenMayo +0.287 SD (p 0.073) in Model A, +0.163 (p 0.33) in Model B; stage means −0.38, −0.35, 0.09, 0.51 while the DA score falls 0.64 → −0.49. SERPINE2 +0.098 log2 per stage (p 0.020; Model B p 0.075).
 
 GSE20141 (pars compacta, separate): SenMayo +1.04 SD (p 0.020) Model A, +0.97 (p 0.005) Model B; H5 genes null. Low array quality (step 2).
+
+Figures: `fig_H4_forest.png` (SenMayo score per cohort, Models A and B), `fig_H5_forest_modelB.png` (the five Aim 2 genes, Model B).
