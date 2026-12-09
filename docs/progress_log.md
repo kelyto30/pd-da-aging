@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 8:45 PM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 part A done (coloc + MR + FinnGen); next: Aim 3 parts B/C or writing)
+Last updated: 9 December 2026, 1:10 AM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 part A done (coloc + MR + FinnGen); Aim 3 part C done (exploratory drug screen: null); part B not planned; next: writing)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -134,12 +134,13 @@ Purely computational, public data only. Standalone project (no links to other wo
 ## Next
 1b. Aim 3 part A plan written 8 Dec (ANALYSIS_PLAN): colocalisation (primary) + cis-eQTL MR for CTSB (H6) and SERPINE2, TIMP2, IGFBP4, BMP6; PD GWAS Nalls 2019 ex-23andMe (GCST009325) + FinnGen replication; eQTL Catalogue (GTEx SN, Braineac2 SN, Jerber 2021 iPSC DA neurons, brain, blood); open sources only (OpenGWAS needs a token since May 2024 - not used). Prior work: CTSB already MR-supported via plasma/CSF/brain pQTLs, so the angle is SN/DA-neuron expression and direction. Aim 3 step 1 audit done 8 Dec (after several access fixes: eQTL Catalogue API retired -> own byte-range tabix reader in Python; EBI server drops connections -> resumable curl): GWAS GCST009325 harmonised (17.4M variants, GRCh38); FinnGen R12 available; 1000G EUR + PLINK available. CTSB cis-eQTL in iPSC DA neurons (Jerber DA_Naive_D52, lead chr8:11833406 p 2.7e-7, beta +0.47), DLPFC, caudate, putamen, neocortex; NONE in SN tissue (GTEx, Braineac2). TIMP2, IGFBP4, BMP6 no eQTL; SERPINE2 in iPSC astrocytes. PD lead near CTSB rs7818035 p 1.2e-6 (not genome-wide). Aim 3 step 2 (9 Dec; results/aim3_step2/README.md): H6 CTSB in iPSC DA neurons MR OR 0.838 per SD (0.767-0.916), p 9.3e-5, q 0.0004, Steiger OK; coloc PP.H4 0.746 (< 0.8 pre-registered threshold -> suggestive). CTSB OR 0.78-0.89, PP.H4 0.68-0.76 across 11 brain/neural datasets (not DA-specific). SN tissue untestable (no eQTL). SERPINE2 MR nominal but no coloc; TIMP2/IGFBP4 untestable; BMP6 null. MR switched to lead-variant Wald ratio (LD server too slow), logged before results. FinnGen R12 replication: OR 0.934 (0.847-1.031), p 0.18 (same direction, not significant); descriptive combined OR 0.88 (0.82-0.94), p 1.4e-4, Q p 0.11. Figure results/aim3_step2/fig_CTSB_locus.png. Companion and pipeline updated 9 Dec.
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
+1c. Aim 3 part C (9 Dec; exploratory; results/aim3_step3/README.md): LINCS L1000 drug-repurposing screen (Enrichr consensus library, 5,425 compounds; Repurposing Hub annotations; SigCom LINCS l1000_cp as sensitivity). Queries: S1 vulnerable-neuron signature (SOX6_AGTR1 vs CALB1, 7 control donors, limma-voom; CTSB −0.47 confirms Aim 2), S2 Aim 1 Model B PD signature (150 up, 42 down). Pre-registered exact-overlap test not specific (S1: 981 reversers AND 754 mimickers at FDR < 0.05; tiny effects, connectivity −0.07; SigCom supports 112/981; S2: 1 hit, YM-155, not robust). Post hoc direction-specific binomial test (logged as post hoc; calibrated ~5%): 0 reversers for S1 and S2, no enriched mechanism. Conclusion: no credible candidates; null exploratory result. Part B (blood classifier) not planned.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 
 ## Remaining after that
 - Aim 2 optional: backup scoring of GSE20141 (laser-captured SNpc); ASAP CRN datasets need an access application.
 - Aim 1 (Colab, R): 11 bulk SN cohorts, per-cohort limma, random-effects meta-analysis, deconvolution with our reference, aging/senescence overlap, Braak staging (GSE49036, GSE42966), held-out RNA-seq validation (GSE114517).
-- Aim 3: MR + colocalisation (PD GWAS + eQTLGen/GTEx), blood classifier (GSE99039 train; GSE6613, GSE72267 test), CMap/LINCS drug repurposing.
+- Aim 3: MR + colocalisation done; drug repurposing (part C) done 9 Dec, null; blood classifier (part B) not planned (decide with advisor).
 - Aim 2 notebooks: Colab now runs Python 3.13; pip warning about pandas 3 vs google-colab is harmless. If 'Failed to fetch' appears, the runtime is not connected: Runtime > Manage sessions (terminate old), then Connect.
 - Admin: advisor/committee approval of this project (share proposal + analysis plan); IRB not-human-subjects check.
 - Writing: chapters and papers.
