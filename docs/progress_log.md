@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 8 December 2026, 7:45 PM (Aim 2 done; Aim 1 steps 1-3 done; H4 not supported; next: GSE114517 validation)
+Last updated: 8 December 2026, 8:20 PM (Aim 2 done; Aim 1 steps 1-4 done; H4 not supported; signature validated in GSE114517; next: exploratory step 5 deconvolution)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
@@ -95,6 +95,12 @@ Purely computational, public data only. Standalone project (no links to other wo
    - Genome-wide: Model A 2,599 FDR<0.05 genes (top DDC, SLC18A2, ALDH1A1 = neuron loss); Model B 333 (e.g. GAD1, RELN up: other neuron types relatively enriched).
    - Staging GSE49036: SenMayo rises with Braak stage in parallel with DA loss (A p 0.073; B p 0.33). GSE20141 (separate, low quality): SenMayo +0.97 SD in B (p 0.005), opposite to pooled B.
    - Caveat: PD status and DA score are strongly collinear (DA ~1.3 SD lower in PD), so Model B widens SEs; Model B adjusts for neuron loss but not for gliosis.
+15. Aim 1 step 4, validation in held-out GSE114517 (8 Dec; notebook aim1_step4_validation; results/aim1_step4/README.md):
+   - SN RNA-seq, 12 non-demented controls vs 17 PD with dementia; counts per GSM (Ensembl, 'tabular.txt.gz'); 35,378 genes, 11,874 after filterByExpr; low depth 0.1-2.9 M reads/sample; SLC6A3 filtered out; DA score PD-control -0.73 SD.
+   - Model B signature VALIDATED: 231/333 genes measured, 71.4% same direction (binomial p 5.8e-11), Spearman 0.27. Model A: 88.4% of 2,300 same direction, rho 0.80.
+   - H4 null again: SenMayo Model B +0.44 SD (SE 0.44, p 0.33; opposite sign to meta -0.31, both null); + RIN +0.33 (p 0.43). Brain-aging Model B +0.27 (p 0.55): same direction as meta but not confirmed. CellAge B +0.59 (p 0.17).
+   - H5: SERPINE2 lower in Model A (-0.30, p 0.027); others null; BMP6 not measured. No gene FDR<0.05 alone.
+   - Aim 1 conclusion so far: the PD tissue signature is robust; no senescence increase beyond neuron loss; brain-aging signal suggestive only.
 
 ## Files in Google Drive (My Drive)
 | File | Contents |
@@ -121,8 +127,7 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Any analysis decided after seeing step 3 results (e.g. gene-level drivers) must be labelled exploratory / post hoc.
 
 ## Next
-1. User attaches aim1_step3_results.zip (Cell 8); forest plots go into Companion and GitHub results/aim1_step3.
-1b. Aim 1 step 4 (pre-registered): GSE114517 validation (direction of the 333 Model B genes; H4). Possible exploratory follow-ups (log before running): cell-type deconvolution with the GSE178265 reference as a fuller composition adjustment; drivers and sensitivity of the brain-aging score.
+1b. Aim 1 step 5 (EXPLORATORY, user approved 8 Dec): cell-type deconvolution with the GSE178265 reference (GSE178265_celltype_reference.h5ad) as a fuller composition adjustment for H4, brain-aging score and H5; design to be logged in ANALYSIS_PLAN before running. Then Aim 3 (CTSB MR first).
 3. Update Research Companion and thesis pipeline progress log with Aim 1 steps 1-2 once step 2 results are in.
 4. Aim 3: MR/colocalisation, CTSB first. User shares Aim 2 results with the advisor (email drafted).
 

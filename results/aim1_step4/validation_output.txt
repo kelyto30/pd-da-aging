@@ -1,0 +1,68 @@
+ Genes kept after filtering: 11874 | DA genes: TH SLC18A2 DDC KCNJ6 NR4A2 RET ALDH1A1 | age in model: TRUE | sex in model: TRUE
+Dopamine-neuron score, PD minus control: -0.73 SD
+
+Positive = higher in PD. Step 3 meta-analysis for comparison: H4 Model B -0.314 SD; brain-aging Model B +0.454 SD.
+
+ test                                      
+ Signature direction, Model A              
+ SenMayo score, Model A (H4)               
+ CellAge_induces score, Model A            
+ LU_AGING_BRAIN_UP score, Model A          
+ H5 gene SERPINE2, Model A                 
+ H5 gene TIMP2, Model A                    
+ H5 gene IGFBP4, Model A                   
+ H5 gene CTSB, Model A                     
+ H5 gene BMP6, Model A                     
+ Signature direction, Model B              
+ SenMayo score, Model B (H4)               
+ CellAge_induces score, Model B            
+ LU_AGING_BRAIN_UP score, Model B          
+ H5 gene SERPINE2, Model B                 
+ H5 gene TIMP2, Model B                    
+ H5 gene IGFBP4, Model B                   
+ H5 gene CTSB, Model B                     
+ H5 gene BMP6, Model B                     
+ SenMayo score, Model B + RIN (sensitivity)
+ detail                                      estimate             p       
+ 2300 of 2599 meta genes (FDR<0.05) measured 88.4% same direction 0.00e+00
+ 57 genes                                    +0.633 SD (SE 0.431) 1.54e-01
+ 282 genes                                   +0.830 SD (SE 0.422) 6.02e-02
+ 246 genes                                   +0.514 SD (SE 0.441) 2.54e-01
+                                             -0.300 log2          2.75e-02
+                                             +0.013 log2          8.99e-01
+                                             +0.222 log2          5.68e-01
+                                             -0.021 log2          8.77e-01
+                                             not measured               NA
+ 231 of 333 meta genes (FDR<0.05) measured   71.4% same direction 5.79e-11
+ 57 genes                                    +0.440 SD (SE 0.441) 3.29e-01
+ 282 genes                                   +0.590 SD (SE 0.420) 1.73e-01
+ 246 genes                                   +0.267 SD (SE 0.440) 5.49e-01
+                                             -0.206 log2          1.29e-01
+                                             -0.025 log2          8.14e-01
+                                             +0.347 log2          4.12e-01
+                                             -0.052 log2          7.11e-01
+                                             not measured               NA
+ 57 genes                                    +0.334 SD (SE 0.416) 4.30e-01
+ extra                                                                        
+ Spearman rho 0.80 (p 0); 0 also FDR<0.05 here, 0 of them same direction      
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+ Spearman rho 0.27 (p 4.5e-05); 0 also FDR<0.05 here, 0 of them same direction
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+                                                                              
+calcNormFactors has been renamed to normLibSizes
+voomLmFit is now recommended over voom
+voomLmFit is now recommended over voom
