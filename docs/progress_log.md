@@ -5,7 +5,7 @@ Last updated: 9 December 2026, 1:10 AM (Aim 2 done; Aim 1 done incl. exploratory
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
 - Research proposal (formal, for committee): https://claude.ai/artifact/F4cRzWdRXKBC6HDHVodQUK
-- Thesis draft (Claude doc; Methods drafted 9 Dec): https://claude.ai/artifact/7ENwRpKYUSKBdYcbQN7347
+- Thesis draft (Claude doc; Methods and Results drafted 9 Dec): https://claude.ai/artifact/7ENwRpKYUSKBdYcbQN7347
 - My Research Companion (plain-language step-by-step record for presenting): https://claude.ai/artifact/3ZJSg4PzaaSFGayXUv8Qk7
 - GitHub (public, by the user's choice): https://github.com/kelyto30/pd-da-aging
 
@@ -144,4 +144,4 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Aim 3: MR + colocalisation done; drug repurposing (part C) done 9 Dec, null; blood classifier (part B) not planned (decide with advisor).
 - Aim 2 notebooks: Colab now runs Python 3.13; pip warning about pandas 3 vs google-colab is harmless. If 'Failed to fetch' appears, the runtime is not connected: Runtime > Manage sessions (terminate old), then Connect.
 - Admin: advisor/committee approval of this project (share proposal + analysis plan); IRB not-human-subjects check.
-- Writing: chapters and papers. Thesis set-up decided 9 Dec: traditional chapters; Claude doc; order Ch2 Aim 2, Ch3 Aim 1, Ch4 Aim 3, Ch5 general discussion; Methods inside each chapter; exploratory analyses in main text, labelled; US spelling, passive voice; plain author-year reference list. Methods for all three chapters drafted 9 Dec. Open items: R package versions and per-cohort counts (from Drive software_versions / cohort_summary.csv), cohort paper citations, GSE184950 citation.
+- Writing: chapters and papers. Thesis set-up decided 9 Dec: traditional chapters; Claude doc; order Ch2 Aim 2, Ch3 Aim 1, Ch4 Aim 3, Ch5 general discussion; Methods inside each chapter; exploratory analyses in main text, labelled; US spelling, passive voice; plain author-year reference list. Methods and Results for all three chapters drafted 9 Dec (tables and figures included). Open items: R package versions and per-cohort counts (from Drive software_versions / cohort_summary.csv), cohort paper citations, GSE184950 citation.
