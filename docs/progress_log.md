@@ -143,4 +143,4 @@ Purely computational, public data only. Standalone project (no links to other wo
 - Aim 3: MR + colocalisation done; drug repurposing (part C) done 9 Dec, null; blood classifier (part B) not planned (decide with advisor).
 - Aim 2 notebooks: Colab now runs Python 3.13; pip warning about pandas 3 vs google-colab is harmless. If 'Failed to fetch' appears, the runtime is not connected: Runtime > Manage sessions (terminate old), then Connect.
 - Admin: advisor/committee approval of this project (share proposal + analysis plan); IRB not-human-subjects check.
-- Writing: chapters and papers.
+- Writing: chapters and papers. Thesis set-up decided 9 Dec: traditional chapters; Claude doc; order Ch2 Aim 2, Ch3 Aim 1, Ch4 Aim 3, Ch5 general discussion; Methods inside each chapter; exploratory analyses in main text, labelled; US spelling, passive voice; plain author-year reference list. Methods for all three chapters drafted 9 Dec. Open items: R package versions and per-cohort counts (from Drive software_versions / cohort_summary.csv), cohort paper citations, GSE184950 citation.
