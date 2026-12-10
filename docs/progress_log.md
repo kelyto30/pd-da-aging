@@ -1,6 +1,6 @@
 # PD dopaminergic vulnerability thesis — project status and handoff
 
-Last updated: 9 December 2026, 1:10 AM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 part A done (coloc + MR + FinnGen); Aim 3 part C done (exploratory drug screen: null); part B not planned; next: writing)
+Last updated: 9 December 2026, 1:10 AM (Aim 2 done; Aim 1 done incl. exploratory step 5; Aim 3 part A done (coloc + MR + FinnGen); Aim 3 part C done (exploratory drug screen: null); part B not planned; part C left out of the thesis (user decision 9 Dec); next: thesis writing)
 
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
