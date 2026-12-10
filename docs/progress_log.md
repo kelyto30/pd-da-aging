@@ -5,6 +5,7 @@ Last updated: 9 December 2026, 1:10 AM (Aim 2 done; Aim 1 done incl. exploratory
 **Start every new chat here.** Key documents:
 - Thesis pipeline (plan, dataset tables, progress log): https://claude.ai/code/artifact/733fc522-8c3e-4d60-a735-159177b7e83d
 - Research proposal (formal, for committee): https://claude.ai/artifact/F4cRzWdRXKBC6HDHVodQUK
+- Thesis draft (Claude doc; Methods drafted 9 Dec): https://claude.ai/artifact/7ENwRpKYUSKBdYcbQN7347
 - My Research Companion (plain-language step-by-step record for presenting): https://claude.ai/artifact/3ZJSg4PzaaSFGayXUv8Qk7
 - GitHub (public, by the user's choice): https://github.com/kelyto30/pd-da-aging
 
